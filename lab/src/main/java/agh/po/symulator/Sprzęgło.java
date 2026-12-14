@@ -6,4 +6,10 @@ public class Sprzęgło extends Komponent{
         super(producent, model);
         this.Stansprzegla = false;
     }
+    void sprzeglo(){
+        Stansprzegla = !Stansprzegla;
+    }
+    public boolean bypass{
+        return Stansprzegla;
+    }
 }
