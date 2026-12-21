@@ -3,14 +3,14 @@ package agh.po.symulator;
 public class Silnik extends Komponent {
    private int MaxObroty;
    private int Obroty;
-   public Silnik(String producent,String model){
-       super(producent, model);
+   public Silnik(String nazwa, int waga, int cena, int maxObroty){
+       super(nazwa, waga, cena);
        this.Obroty = 0;
-       this.MaxObroty = 1200;
+       this.MaxObroty = MaxObroty;
    }
     public void uruchom() {
         if (Obroty == 0) {
-            this.Obroty = OBROTY_JALOWE;
+            this.Obroty = 900;
             System.out.println("Silnik uruchomiony, obroty: " + this.Obroty);
         } else {
             System.out.println("Silnik już pracuje.");
@@ -32,11 +32,11 @@ public class Silnik extends Komponent {
         }
     }
     public void zmniejszObroty() {
-        if (Obroty > ) {
+        if (Obroty > 900) {
             this.Obroty -= 100;
             System.out.println("Obroty: " + this.Obroty);
         } else if (Obroty > 0) {
-            System.out.println(".");
+            System.out.println("Obroty na biegu jałowym..");
         } else {
             System.out.println("Silnik wyłączony.");
         }

@@ -1,22 +1,36 @@
 package agh.po.symulator;
 
 public class Skrzyniabiegow extends Komponent {
-  protected  int aktualnybieg;
-  protected int iloscbiegow;
+  private  int aktualnybieg;
+  private int iloscbiegow;
   protected Sprzęgło sprzeglo
-  public Skrzyniabiegow(String producent,String model){
-      super(producent, model);
-      this.iloscbiegow = 6;
+  public Skrzyniabiegow(String nazwa, int waga, int cena int iloscbiegow)){
+      super(nazwa, waga, cena);
+      this.iloscbiegow = iloscbiegow;
       this.aktualnybieg = 0;
   }
-    boolean zmienBieg(int bieg) {
-        if (!sprzeglo.bypass()) {
-            return false;
+    public void zwiekszbieg() {
+        if (aktualnybieg < iloscbiegow) {
+            aktualnybieg++;
+            System.out.println("Bieg został zmieniony na: " + aktualnybieg);
+        } else {
+            System.out.println("Osiągnięto maksymalny bieg.");
         }
-        if (bieg < 0 || bieg > iloscBiegow) {
-            return false;
+    }
+    public void zmniejszbieg() {
+        if (aktualnybieg > 0) {
+            aktualnybieg--;
+            System.out.println("Bieg został zmieniony na: " + aktualnybieg);
+        } else {
+            System.out.println("Jesteś na biegu neutralnym (0).");
         }
-        aktualnyBieg = bieg;
-        return true;
+    }
+    public void setAktualnyBieg(int bieg) {
+        if (bieg >= 0 && bieg <= iloscbiegow) {
+            this.aktualnybieg = bieg;
+        }
+    }
+    public int getaktualnybieg() {
+        return aktualnybieg;
     }
 }

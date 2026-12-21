@@ -2,14 +2,15 @@ package agh.po.symulator;
 
 public class Sprzęgło extends Komponent{
     private boolean Stansprzegla;
-    public Sprzęgło(String producent,String model){
-        super(producent, model);
+    public Sprzęgło(String nazwa ,int waga , int cena){
+        super(nazwa, waga, cena);
         this.Stansprzegla = false;
     }
-    void sprzeglo(){
-        Stansprzegla = !Stansprzegla;
-    }
-    public boolean bypass{
-        return Stansprzegla;
-    }
+    public void wcisnij() {
+        this.Stansprzegla = true;
+        System.out.println("Sprzeglo wcisniete.");
+    public void zwolnij() {
+            this.Stansprzegla = false;
+            System.out.println("Sprzeglo zwolnione.");
+        }
 }
