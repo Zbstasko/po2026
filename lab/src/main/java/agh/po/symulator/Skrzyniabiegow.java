@@ -3,8 +3,8 @@ package agh.po.symulator;
 public class Skrzyniabiegow extends Komponent {
   private  int aktualnybieg;
   private int iloscbiegow;
-  protected Sprzęgło sprzeglo
-  public Skrzyniabiegow(String nazwa, int waga, int cena int iloscbiegow)){
+  protected Sprzęgło sprzeglo;
+  public Skrzyniabiegow(String nazwa, int waga, int cena,int iloscbiegow){
       super(nazwa, waga, cena);
       this.iloscbiegow = iloscbiegow;
       this.aktualnybieg = 0;
